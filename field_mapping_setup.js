@@ -8,12 +8,9 @@ const invexfield_to_acumatica_fieldMapping = {
   frm_desc25: "Description",
   grd_desc25: "Description",
   prm_size_desc: "Description",
-  
-
-  // frm_desc15: "Description",
-  // grd_desc15: "Description",
-  // prm_shrt_size_desc: "Description",
 };
+
+//prm_frm,grd_grd,prm_size,prm_fnsh,frm_desc25,grd_desc25,prm_size_desc
 
 const FIELD_MAPPING_DELIMITER = "";
 

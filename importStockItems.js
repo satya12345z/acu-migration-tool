@@ -66,13 +66,20 @@ const appendCsvRow = (file, headers, row) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const isEmpty = !fs.existsSync(file) || fs.statSync(file).size === 0;
   const lines = isEmpty ? [headers, row] : [row];
-  fs.appendFileSync(file, `${lines.map((r) => r.map(csvCell).join(",")).join("\r\n")}\r\n`, "utf8");
+  fs.appendFileSync(
+    file,
+    `${lines.map((r) => r.map(csvCell).join(",")).join("\r\n")}\r\n`,
+    "utf8",
+  );
 };
 
 // ---------- Acumatica helpers ----------
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const norm = (v) => String(v == null ? "" : v).trim().toLowerCase();
+const norm = (v) =>
+  String(v == null ? "" : v)
+    .trim()
+    .toLowerCase();
 const odataString = (v) => `'${String(v).replace(/'/g, "''")}'`;
 
 // Retry on rate limiting (429) and temporary server errors.
@@ -96,7 +103,11 @@ const fetchExistingItems = async (matchField) => {
     const page = await withRetry(() =>
       auth.acumaticaRequest({
         path: ENTITY,
-        params: { $select: [...new Set(select)].join(","), $top: PAGE_SIZE, $skip: skip },
+        params: {
+          $select: [...new Set(select)].join(","),
+          $top: PAGE_SIZE,
+          $skip: skip,
+        },
       }),
     );
     const list = Array.isArray(page) ? page : [];
@@ -123,7 +134,8 @@ const describeError = (err) => {
       messages.push(keyPath ? `${keyPath}: ${node.error}` : node.error);
     }
     Object.entries(node).forEach(([k, v]) => {
-      if (k !== "error" && v && typeof v === "object") walk(v, keyPath ? `${keyPath}.${k}` : k);
+      if (k !== "error" && v && typeof v === "object")
+        walk(v, keyPath ? `${keyPath}.${k}` : k);
     });
   };
   const data = err.data;
@@ -134,7 +146,8 @@ const describeError = (err) => {
   }
   const unique = [...new Set(messages)];
   const prefix = err.status ? `HTTP ${err.status}` : "";
-  if (unique.length) return [prefix, unique.join("; ")].filter(Boolean).join(": ");
+  if (unique.length)
+    return [prefix, unique.join("; ")].filter(Boolean).join(": ");
   return err.message || String(err);
 };
 
@@ -150,7 +163,8 @@ const buildFieldValues = (record) => {
   });
   const values = { ...setup.FIXED_VALUES };
   Object.entries(grouped).forEach(([acuField, parts]) => {
-    if (parts.length) values[acuField] = parts.join(setup.FIELD_MAPPING_DELIMITER);
+    if (parts.length)
+      values[acuField] = parts.join(setup.FIELD_MAPPING_DELIMITER);
   });
   return values;
 };
@@ -158,7 +172,8 @@ const buildFieldValues = (record) => {
 const toPayload = (values) => {
   const body = {};
   Object.entries(values).forEach(([field, value]) => {
-    if (value !== undefined && value !== null && value !== "") body[field] = { value };
+    if (value !== undefined && value !== null && value !== "")
+      body[field] = { value };
   });
   return body;
 };
@@ -167,8 +182,11 @@ const toPayload = (values) => {
 const logCreateResponse = (r, progress, verbose) => {
   const desc = r.result?.Description?.value ?? r.values.Description ?? "";
   if (r.error) {
-    console.error(`[${progress}] Line ${r.lineNo}: FAILED ${r.inventoryId || ""} - ${r.error}`);
-    if (verbose && r.errorBody) console.error(JSON.stringify(r.errorBody, null, 2));
+    console.error(
+      `[${progress}] Line ${r.lineNo}: FAILED ${r.inventoryId || ""} - ${r.error}`,
+    );
+    if (verbose && r.errorBody)
+      console.error(JSON.stringify(r.errorBody, null, 2));
     return;
   }
   console.log(
@@ -183,7 +201,8 @@ const main = async () => {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
   const verbose = args.includes("--verbose");
-  const inputFile = args.find((a) => !a.startsWith("--")) || setup.DEFAULT_INPUT_CSV_FILE;
+  const inputFile =
+    args.find((a) => !a.startsWith("--")) || setup.DEFAULT_INPUT_CSV_FILE;
   const matchField = String(setup.MATCH_FIELD || "").trim();
   const prefixField = String(setup.INVENTORY_ID_PREFIX_FIELD || "").trim();
 
@@ -194,7 +213,9 @@ const main = async () => {
     .filter(Boolean)
     .filter((c) => !headers.includes(c));
   if (missingCols.length) {
-    throw new Error(`Columns missing from ${inputFile}: ${missingCols.join(", ")}`);
+    throw new Error(
+      `Columns missing from ${inputFile}: ${missingCols.join(", ")}`,
+    );
   }
 
   const rows = table.slice(1).map((cells, i) => {
@@ -219,7 +240,9 @@ const main = async () => {
   if (matchField || prefixField) {
     try {
       existing = await fetchExistingItems(matchField);
-      console.log(`Found ${existing.length} existing stock item(s) in Acumatica`);
+      console.log(
+        `Found ${existing.length} existing stock item(s) in Acumatica`,
+      );
     } catch (err) {
       // Can't check duplicates or numbering safely, so nothing is sent.
       const reason = `Could not read existing stock items: ${describeError(err)}`;
@@ -298,22 +321,43 @@ const main = async () => {
 
   if (dryRun) {
     rows.forEach((r) => {
-      console.log(`\nLine ${r.lineNo}: ${r.error ? `SKIP - ${r.error}` : "WOULD CREATE"}`);
+      console.log(
+        `\nLine ${r.lineNo}: ${r.error ? `SKIP - ${r.error}` : "WOULD CREATE"}`,
+      );
       if (!r.error) console.log(JSON.stringify(toPayload(r.values), null, 2));
     });
-    console.log(`\nDry run: ${toSend.length} to create, ${rows.length - toSend.length} would fail. Nothing sent or written.`);
+    console.log(
+      `\nDry run: ${toSend.length} to create, ${rows.length - toSend.length} would fail. Nothing sent or written.`,
+    );
     return;
   }
 
   // Each result is appended to fail.csv / success.csv as soon as it is known,
   // so an interrupted run still has every finished row on disk.
   const descField = matchField || "Description";
-  const failHeader = ["csv_line", ...headers, "InventoryID", descField, "Error"];
-  const successHeader = ["csv_line", ...headers, "InventoryID", descField, "AcumaticaRecordId", "Status"];
+  const failHeader = [
+    "csv_line",
+    ...headers,
+    "InventoryID",
+    descField,
+    "Error",
+  ];
+  const successHeader = [
+    "csv_line",
+    ...headers,
+    "InventoryID",
+    descField,
+    "AcumaticaRecordId",
+    "Status",
+  ];
   const recordResult = (r) => {
     if (r.error) {
       appendCsvRow(setup.FAIL_CSV_FILE, failHeader, [
-        r.lineNo, ...r.cells, r.inventoryId, r.values[descField] || "", r.error,
+        r.lineNo,
+        ...r.cells,
+        r.inventoryId,
+        r.values[descField] || "",
+        r.error,
       ]);
     } else if (setup.GENERATE_SUCCESS_CSV_FILE) {
       appendCsvRow(setup.SUCCESS_CSV_FILE, successHeader, [
@@ -345,10 +389,16 @@ const main = async () => {
       cursor += 1;
       try {
         const created = await withRetry(() =>
-          auth.acumaticaRequest({ method: "PUT", path: ENTITY, data: toPayload(r.values) }),
+          auth.acumaticaRequest({
+            method: "PUT",
+            path: ENTITY,
+            data: toPayload(r.values),
+          }),
         );
         r.result = created;
-        r.inventoryId = String(created?.InventoryID?.value || r.inventoryId).trim();
+        r.inventoryId = String(
+          created?.InventoryID?.value || r.inventoryId,
+        ).trim();
       } catch (err) {
         r.error = describeError(err);
         r.errorBody = err.data;
@@ -359,13 +409,16 @@ const main = async () => {
     }
   };
   const parallel = Math.max(1, Number(setup.PARALLEL_REQUESTS) || 1);
-  await Promise.all(Array.from({ length: Math.min(parallel, toSend.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(parallel, toSend.length) }, worker),
+  );
 
   const failed = rows.filter((r) => r.error);
   const succeeded = rows.filter((r) => !r.error && r.result);
   console.log(`\nCreated: ${succeeded.length}  Failed: ${failed.length}`);
   console.log(`Fail report: ${setup.FAIL_CSV_FILE}`);
-  if (setup.GENERATE_SUCCESS_CSV_FILE) console.log(`Success report: ${setup.SUCCESS_CSV_FILE}`);
+  if (setup.GENERATE_SUCCESS_CSV_FILE)
+    console.log(`Success report: ${setup.SUCCESS_CSV_FILE}`);
 };
 
 main()

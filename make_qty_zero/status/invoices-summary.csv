@@ -1,0 +1,3 @@
+Timestamp,OrderType,OrderNbr,InvoiceNbr,InvoiceStatus,Result,Customer,InvoiceDate,Description,LineCount,TotalQty,Amount,FirstInventoryID,LastInventoryID,CreateSeconds,InvoiceReleaseSeconds,Error
+2026-11-30T11:38:39.903Z,IN,AR013959,AR013960,Open,Released,AACUSTOMER,2026-11-30,Qty zero probe 10D451000,2,282,5950.2,10D451000,10D451000,,41.3,
+2026-11-30T11:39:54.919Z,IN,AR013961,AR013962,Open,Released,AACUSTOMER,2026-11-30,Qty zero 20261130113758-0001,57,7489,38916.05,10D901000,1801042,26.1,36.7,

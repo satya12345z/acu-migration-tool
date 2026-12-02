@@ -1,0 +1,86 @@
+{
+  "id": "77f5bfe8-2345-4f85-8159-dbf395e55ae5",
+  "rowNumber": 1,
+  "note": null,
+  "ExpandByLotSerialNbr": {},
+  "InventoryID": {
+    "value": "10D901001"
+  },
+  "LocationID": {},
+  "Results": [
+    {
+      "id": "c0b9b18e-3ff7-4c6d-a674-065bb088ace2",
+      "rowNumber": 1,
+      "note": null,
+      "BaseUOM": {
+        "value": "EA"
+      },
+      "EstimatedTotalCost": {
+        "value": 592.5
+      },
+      "EstimatedUnitCost": {
+        "value": 11.85
+      },
+      "ExpirationDate": {},
+      "LocationID": {
+        "value": "LOC1TESTWH"
+      },
+      "LotSerialNbr": {},
+      "QtyAvailable": {
+        "value": 50
+      },
+      "QtyAvailableForShipment": {
+        "value": 50
+      },
+      "QtyNotAvailable": {
+        "value": 0
+      },
+      "QtyOnHand": {
+        "value": 50
+      },
+      "WarehouseID": {
+        "value": "TESTWHS"
+      },
+      "custom": {}
+    },
+    {
+      "id": "fa934418-5165-4cda-a36b-360efc3c736f",
+      "rowNumber": 2,
+      "note": null,
+      "BaseUOM": {
+        "value": "EA"
+      },
+      "EstimatedTotalCost": {
+        "value": 1422
+      },
+      "EstimatedUnitCost": {
+        "value": 11.85
+      },
+      "ExpirationDate": {},
+      "LocationID": {
+        "value": "LOC2TESTWH"
+      },
+      "LotSerialNbr": {},
+      "QtyAvailable": {
+        "value": 120
+      },
+      "QtyAvailableForShipment": {
+        "value": 120
+      },
+      "QtyNotAvailable": {
+        "value": 0
+      },
+      "QtyOnHand": {
+        "value": 120
+      },
+      "WarehouseID": {
+        "value": "TESTWHS"
+      },
+      "custom": {}
+    }
+  ],
+  "WarehouseID": {
+    "value": "TESTWHS"
+  },
+  "custom": {}
+}

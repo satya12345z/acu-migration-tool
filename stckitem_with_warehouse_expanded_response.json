@@ -1,0 +1,88 @@
+{
+    "id": "cb1bb190-49ed-f111-9c93-00e04c921c9b",
+    "rowNumber": 1,
+    "note": {
+        "value": ""
+    },
+    "Description": {},
+    "Locations": [
+        {
+            "id": "1b7b9fc8-49ed-f111-9c93-00e04c921c9b",
+            "rowNumber": 1,
+            "note": {
+                "value": ""
+            },
+            "Active": {
+                "value": true
+            },
+            "AssemblyAllowed": {
+                "value": true
+            },
+            "Description": {
+                "value": "LOC1TESTWH DESC"
+            },
+            "LocationID": {
+                "value": "LOC1TESTWH"
+            },
+            "PickPriority": {
+                "value": 1
+            },
+            "ReceiptsAllowed": {
+                "value": true
+            },
+            "SalesAllowed": {
+                "value": true
+            },
+            "TransfersAllowed": {
+                "value": true
+            },
+            "custom": {},
+            "_links": {
+                "files:put": "/AcumaticaERP/entity/Default/24.200.001/files/PX.Objects.IN.INSiteMaint/location/1b7b9fc8-49ed-f111-9c93-00e04c921c9b/{filename}"
+            }
+        },
+        {
+            "id": "7f3bf7f5-49ed-f111-9c93-00e04c921c9b",
+            "rowNumber": 2,
+            "note": {
+                "value": ""
+            },
+            "Active": {
+                "value": true
+            },
+            "AssemblyAllowed": {
+                "value": true
+            },
+            "Description": {
+                "value": "LOC2TESTWH DESC"
+            },
+            "LocationID": {
+                "value": "LOC2TESTWH"
+            },
+            "PickPriority": {
+                "value": 1
+            },
+            "ReceiptsAllowed": {
+                "value": true
+            },
+            "SalesAllowed": {
+                "value": true
+            },
+            "TransfersAllowed": {
+                "value": true
+            },
+            "custom": {},
+            "_links": {
+                "files:put": "/AcumaticaERP/entity/Default/24.200.001/files/PX.Objects.IN.INSiteMaint/location/7f3bf7f5-49ed-f111-9c93-00e04c921c9b/{filename}"
+            }
+        }
+    ],
+    "WarehouseID": {
+        "value": "TESTWHS"
+    },
+    "custom": {},
+    "_links": {
+        "self": "/AcumaticaERP/entity/Default/24.200.001/Warehouse/cb1bb190-49ed-f111-9c93-00e04c921c9b",
+        "files:put": "/AcumaticaERP/entity/Default/24.200.001/files/PX.Objects.IN.INSiteMaint/site/cb1bb190-49ed-f111-9c93-00e04c921c9b/{filename}"
+    }
+}
